@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Willow and Leaf Tea House">
+  <circle cx="32" cy="32" r="30" fill="#faf5ec" stroke="#1f3a2c" stroke-width="3"/>
+  <path d="M18 30 H46 V38 A14 14 0 0 1 32 52 A14 14 0 0 1 18 38 Z" fill="#1f3a2c"/>
+  <ellipse cx="32" cy="33" rx="11" ry="2.5" fill="#faf5ec"/>
+  <path d="M46 33 C53 33 53 42 46 42" fill="none" stroke="#b5761f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M15 55 H49" fill="none" stroke="#1f3a2c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 26 C25 23 29 21 27 18" fill="none" stroke="#b5761f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M37 26 C35 23 39 21 37 18" fill="none" stroke="#b5761f" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

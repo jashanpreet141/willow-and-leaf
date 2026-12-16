@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — Willow &amp; Leaf Tea House</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 404 page only: let the hero fill the screen so the footer sits near the bottom. */
+    .hero { min-height: calc(100vh - var(--header-h) - 5.5rem); display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🍵</span>
+        <span class="brand-name">Willow &amp; Leaf <span class="brand-sub">Tea House</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open main menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#menu">Menu</a></li>
+          <li><a href="index.html#contact">Visit &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="notfound-title">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">404 · Page not found</p>
+        <h1 id="notfound-title">This page has steeped away.</h1>
+        <p class="hero-tagline">
+          Sorry — the page you're looking for isn't here. It may have moved,
+          or the kettle may have gotten to it first. The kettle is still warm
+          back on the home page.
+        </p>
+        <a class="btn btn-primary" href="index.html">Back to the home page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Willow &amp; Leaf Tea House. All rights reserved.</p>
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Willow &amp; Leaf on Instagram (opens in a new tab)">Instagram</a></li>
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Willow &amp; Leaf on Facebook (opens in a new tab)">Facebook</a></li>
+        <li><a href="https://substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Willow &amp; Leaf newsletter on Substack (opens in a new tab)">Newsletter</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

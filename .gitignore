@@ -1,0 +1,10 @@
+# Internal notes / editor config — not part of the published site
+NOTES.md
+opencode.jsonc
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Unrelated installers/binaries that must never be published
+*.exe
