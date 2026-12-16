@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jashanpreet141.github.io/willow-and-leaf/sitemap.xml
+Sitemap: https://willowandleaf.dpdns.org/sitemap.xml

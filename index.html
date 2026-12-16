@@ -15,8 +15,8 @@
   <meta property="og:description" content="Willow &amp; Leaf Tea House on Willow Street in Fernhill, Oregon — a cozy tea house serving loose-leaf tea by the pot, hand-blended infusions, and fresh pastries.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willow &amp; Leaf Tea House">
-  <meta property="og:url" content="https://jashanpreet141.github.io/willow-and-leaf/">
-  <link rel="canonical" href="https://jashanpreet141.github.io/willow-and-leaf/">
+  <meta property="og:url" content="https://willowandleaf.dpdns.org/">
+  <link rel="canonical" href="https://willowandleaf.dpdns.org/">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
@@ -35,7 +35,7 @@
     "@type": "CafeOrCoffeeShop",
     "name": "Willow & Leaf Tea House",
     "description": "A cozy neighborhood tea house on Willow Street in Fernhill, Oregon, serving loose-leaf tea by the pot, hand-blended infusions, and fresh pastries.",
-    "url": "https://jashanpreet141.github.io/willow-and-leaf/",
+    "url": "https://willowandleaf.dpdns.org/",
     "telephone": "+1-541-555-0142",
     "address": {
       "@type": "PostalAddress",
@@ -92,6 +92,15 @@
           <li><a href="#menu">Menu</a></li>
           <li><a href="#contact">Visit &amp; Contact</a></li>
         </ul>
+
+        <!-- Account actions: on desktop they sit at the end of the nav;
+             on small screens they appear inside the opened hamburger menu.
+             Hidden until app.js confirms Supabase is configured. -->
+        <div class="header-account" id="header-account" hidden>
+          <button type="button" class="btn btn-outline account-btn" id="account-signin">Sign in</button>
+          <span class="account-user" id="account-user" hidden>Hi, <span id="account-firstname"></span></span>
+          <button type="button" class="btn btn-outline account-btn" id="account-signout" hidden>Sign out</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -296,6 +305,7 @@
           <h3>Send us a note</h3>
           <p class="form-lede">Questions about blends, group bookings, or wholesale? Drop us a line — we reply within a day.</p>
           <form id="contact-form" class="contact-form" novalidate>
+            <p id="contact-hint" class="form-hint" hidden>Signed in as <span id="contact-hint-email"></span> — your note will be linked to your account.</p>
             <div class="field">
               <label for="name">Name</label>
               <input type="text" id="name" name="name" autocomplete="name" required>
@@ -305,8 +315,17 @@
               <input type="email" id="email" name="email" autocomplete="email" required>
             </div>
             <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <!-- Honeypot: hidden from people and assistive tech, tempting to bots. -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
             <button class="btn btn-primary" type="submit">Send message</button>
             <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
@@ -318,7 +337,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">&copy; 2026 Willow &amp; Leaf Tea House. All rights reserved.</p>
+      <p class="footer-copy">&copy; 2026 Willow &amp; Leaf Tea House. All rights reserved. <a class="footer-staff" href="admin.html">Staff</a></p>
       <ul class="social" aria-label="Social media">
         <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Willow &amp; Leaf on Instagram (opens in a new tab)">Instagram</a></li>
         <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Willow &amp; Leaf on Facebook (opens in a new tab)">Facebook</a></li>
@@ -327,6 +346,42 @@
     </div>
   </footer>
 
+  <!-- Sign-in / create-account modal -->
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+    <div class="auth-dialog-inner">
+      <button type="button" class="dialog-close" id="auth-close" aria-label="Close sign-in dialog">&#10005;</button>
+      <h2 id="auth-title">Sign in</h2>
+      <p class="auth-lede">Sign in to link your notes to your account.</p>
+
+      <button type="button" class="btn btn-google" id="google-signin" hidden>
+        <span class="google-g" aria-hidden="true">G</span>
+        <span>Continue with Google</span>
+      </button>
+      <div class="auth-divider" id="auth-divider" hidden><span>or</span></div>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" name="password" autocomplete="current-password" minlength="6" required>
+        </div>
+        <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Sign in</button>
+        <p id="auth-status" class="form-status auth-status" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <p class="auth-switch">
+        <span id="auth-switch-text">New here?</span>
+        <button type="button" class="link-button" id="auth-mode-toggle">Create account</button>
+      </p>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
   <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
