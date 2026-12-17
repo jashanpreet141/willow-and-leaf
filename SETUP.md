@@ -38,7 +38,7 @@ keep it awake.)
 - [ ] In the Supabase dashboard, open **SQL Editor** → **New query**.
 - [ ] Open the file [`supabase/schema.sql`](supabase/schema.sql) from this repository, copy **all** of it, and paste it into the editor.
 - [ ] **Before running**, replace the placeholder `OWNER_EMAIL_HERE` with the admin email
-      **`businessenterprises141@gmail.com`** (it appears in the `insert into public.admins` line; the comment lines can stay as they are).
+      **the shop's business Gmail address** — the admin email you'll sign in with (it appears in the `insert into public.admins` line; the comment lines can stay as they are).
 - [ ] Click **Run**. It should finish without errors.
 - [ ] Check **Table Editor**: you should see `admins` (1 row with your email), `messages` (empty) and `customers` (empty).
 
@@ -97,7 +97,7 @@ window.WILLOW_CONFIG = {
 - [ ] Open **https://willowandleaf.dpdns.org/admin.html**.
 - [ ] Click **Create account** (or the "create one" link), enter:
   - your name,
-  - the **same email you put in `admins`** (`businessenterprises141@gmail.com`),
+  - the **same email you put in `admins`** (your business Gmail address),
   - a password of at least 6 characters,
   - then submit. You should land on the **Staff Inbox** dashboard.
 - [ ] Open the live site, send a test message with the contact form.
