@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff Inbox — Willow &amp; Leaf Tea House</title>
+  <meta name="description" content="Staff-only inbox for messages sent through the Willow &amp; Leaf Tea House website.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🍵</span>
+        <span class="brand-name">Willow &amp; Leaf <span class="brand-sub">Tea House</span></span>
+      </a>
+      <a class="back-link" href="index.html">&larr; Back to site</a>
+    </div>
+  </header>
+
+  <main id="main" class="admin-main container">
+    <h1 class="admin-title">Staff Inbox</h1>
+    <!-- All states (loading / sign-in / dashboard) are rendered here by admin.js -->
+    <div id="admin-root"></div>
+    <noscript>
+      <p class="admin-card">This staff inbox needs JavaScript. Please enable it and reload the page.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Willow &amp; Leaf Tea House. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -8,3 +8,6 @@ Thumbs.db
 
 # Unrelated installers/binaries that must never be published
 *.exe
+
+# DNS zone exports / notes
+*.zone

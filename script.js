@@ -32,26 +32,6 @@
     });
   }
 
-  /* ----- Contact form (demo success message) ----- */
-  var form = document.getElementById("contact-form");
-  var status = document.getElementById("form-status");
-
-  if (form && status) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault(); // Demo only — nothing is sent.
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      var nameInput = form.querySelector("#name");
-      var firstName = (nameInput && nameInput.value.trim().split(/\s+/)[0]) || "friend";
-
-      status.textContent =
-        "Thank you, " + firstName + "! Your note is on its way — we'll get back to you within a day.";
-      status.hidden = false;
-      form.reset();
-    });
-  }
+  /* Contact-form behaviour lives in app.js (index.html only), so this file
+     stays safe to load on 404.html, which has no form and no Supabase. */
 })();
