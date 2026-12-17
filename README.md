@@ -36,4 +36,4 @@ Setup steps — creating the Supabase project, filling in `config.js`, running t
 
 ## Deploy
 
-The site is served via **GitHub Pages**. Push these files to a public repository, then enable Pages (branch `main`, root folder) in the repository settings. The site goes live at `https://<username>.github.io/<repo>/`.
+The site is served via **GitHub Pages** from the `main` branch, root folder (repository → Settings → Pages). It is live at **https://willowandleaf.dpdns.org/** — the custom domain is configured with the repo's `CNAME` file plus the **Custom domain** field in the GitHub Pages settings. GitHub Pages issues the site's HTTPS certificate automatically; HTTPS is enabled on the domain once that certificate has been issued.

@@ -145,7 +145,9 @@
     var googleBtn = null;
     var divider = null;
     if (cfg.googleAuth === true) {
-      googleBtn = button(null, "btn btn-google", onGoogleSignIn);
+      googleBtn = button(null, "btn btn-google", function () {
+        onGoogleSignIn(googleBtn, setStatus);
+      });
       googleBtn.id = "admin-google-signin";
       var g = el("span", "google-g", "G");
       g.setAttribute("aria-hidden", "true");
@@ -293,21 +295,27 @@
     return "Sorry, that didn't work — please try again.";
   }
 
-  function onGoogleSignIn() {
-    if (!client) return;
+  function onGoogleSignIn(btn, setStatus) {
+    if (!client || (btn && btn.disabled)) return;
+    if (btn) btn.disabled = true; // block double-clicks while the redirect is in flight
     var redirectTo = window.location.origin + window.location.pathname;
     asPromise(
       client.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: redirectTo }
       })
-    ).catch(function () {
-      var status = document.getElementById("admin-auth-status");
-      if (status) {
-        status.textContent = "We couldn't reach the server — check your connection and try again.";
-        status.hidden = false;
-        status.classList.add("is-error");
+    ).then(function (result) {
+      if (result && result.error && setStatus) {
+        setStatus(friendlyAuthError(result.error), true);
       }
+    }).catch(function () {
+      if (setStatus) {
+        setStatus("We couldn't reach the server — check your connection and try again.", true);
+      }
+    }).then(function () {
+      // Success navigates away to Google; on any failure re-enable so the
+      // visitor can retry (acts as a finally).
+      if (btn) btn.disabled = false;
     });
   }
 

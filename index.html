@@ -308,19 +308,19 @@
             <p id="contact-hint" class="form-hint" hidden>Signed in as <span id="contact-hint-email"></span> — your note will be linked to your account.</p>
             <div class="field">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
             </div>
             <div class="field">
               <label for="phone">Phone (optional)</label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel">
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
             </div>
             <div class="field">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required></textarea>
+              <textarea id="message" name="message" rows="5" maxlength="4000" required></textarea>
             </div>
             <!-- Honeypot: hidden from people and assistive tech, tempting to bots. -->
             <div class="visually-hidden" aria-hidden="true">

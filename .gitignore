@@ -11,3 +11,7 @@ Thumbs.db
 
 # DNS zone exports / notes
 *.zone
+
+# Local tidy-up folders (not part of the website / repo)
+_unrelated/
+willow-and-leaf-site/

@@ -157,11 +157,19 @@
     if (emailInput && (force || !emailInput.value.trim())) emailInput.value = user.email || "";
   }
 
+  var initialSessionHandled = false;
+
   function handleSession(session) {
     var prevUser = currentUser;
     renderAccount(session);
+    var isInitialLoad = !initialSessionHandled;
+    initialSessionHandled = true;
+
     if (currentUser && !prevUser) {
-      prefillContact(currentUser, true); // just signed in (or loaded while signed in)
+      // Initial page load while already signed in: fill the fields as before
+      // (they are empty at load). A mid-session sign-in must never overwrite
+      // text the visitor has already typed — only fill fields left empty.
+      prefillContact(currentUser, isInitialLoad);
     } else if (!currentUser && prevUser) {
       prefillContact(null, false); // signed out — hide the hint, keep their typing
     }
@@ -393,7 +401,8 @@
       if (authDivider) authDivider.hidden = false;
     }
     googleBtn.addEventListener("click", function () {
-      if (!configured || !client) return;
+      if (!configured || !client || googleBtn.disabled) return;
+      googleBtn.disabled = true; // block double-clicks while the redirect is in flight
       var redirectTo = window.location.origin + window.location.pathname;
       Promise.resolve(
         client.auth.signInWithOAuth({
@@ -404,6 +413,10 @@
         if (result && result.error) setAuthStatus(friendlyAuthError(result.error), true);
       }).catch(function () {
         setAuthStatus("We couldn't reach the server — check your connection and try again.", true);
+      }).then(function () {
+        // Success navigates away to Google; on any failure re-enable so the
+        // visitor can retry (acts as a finally).
+        googleBtn.disabled = false;
       });
     });
   }
